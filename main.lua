@@ -16,28 +16,33 @@ function love.load()
     require "classes/hole"
     require "classes/hope"
     require "classes/terrain"
-
+    require "classes/pong"
+    require "classes/evilSpawner"
 
     local upgradeMap = {
-        width = 300,
+        width = 200,
         height = 100,
         padding = 10
     }
     for i, upgradeInfo in ipairs(upgradesInfo) do
         upgrade = Upgrade(
-            50,
-            50 + (i - 1) * (upgradeMap.height + upgradeMap.padding),
+            375,
+            375 + (i - 1) * (upgradeMap.height + upgradeMap.padding),
             upgradeInfo.description,
             upgradeInfo.cost,
-            upgradeInfo.func
+            upgradeInfo.func,
+            upgradeMap.width,
+            upgradeMap.height
         )
         
         table.insert(upgrades, upgrade)
     end
 
     points = Point(20, -10)
-    hole = Hole(600, 400, 200, 200)
-    terrain = Terrain(0, love.graphics.getHeight() - 200, love.graphics.getWidth(), 200)
+    hole = Hole(600, 350, 200, 250)
+    terrain = Terrain(0, love.graphics.getHeight() - 250, love.graphics.getWidth(), 250)
+    pong = Pong(550, 100, 20, 100)
+    evilSpawner = EvilSpawner(1)
 end
 
 function love.mousepressed(x, y, button, istouch, presses)
@@ -64,11 +69,26 @@ function love.keypressed(key)
         local hope = Hope(love.math.random(hole.x, love.graphics.getWidth()), -20)
         table.insert(hopes, hope)
     end
+
+    if key == "up" then
+        pong.direction = -1
+    elseif key == "down" then
+        pong.direction = 1
+    end
+end
+
+function love.keyreleased(key)
+    if key == "up" or key == "down" then
+        pong.direction = 0
+    end
 end
 
 function love.update(dt)
     tick.update(dt)
     points:update(dt)
+    pong:update(dt)
+    evilSpawner:update(dt)
+
     for i, hope in ipairs(hopes) do
         hope:update(dt)
     end
@@ -77,17 +97,25 @@ function love.update(dt)
         upgrade:update(points, dt)
     end
 
+    for i, evil in ipairs(evils) do
+        evil:update(dt)
+    end
+
     hole:update(points, hopes)
 end
 
 function love.draw()
     terrain:draw()
     hole:draw()
+    pong:draw()
     for i, upgrade in ipairs(upgrades) do
         upgrade:draw()
     end
     for i, hope in ipairs(hopes) do
         hope:draw()
+    end
+    for i, evil in ipairs(evils) do
+        evil:draw()
     end
     points:draw()
 end

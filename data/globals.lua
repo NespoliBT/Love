@@ -3,3 +3,4 @@ upgrades = {}
 hopes = {}
 autoClickersBought = 0
 hole = nil
+evils = {}

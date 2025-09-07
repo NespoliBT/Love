@@ -3,8 +3,8 @@ Hole = Object:extend()
 function Hole:new(x, y, width, height)
     self.x = x
     self.y = y
-    self.width = 200
-    self.height = 200
+    self.width = width
+    self.height = height
 end
 
 function Hole:update(points, hopes)

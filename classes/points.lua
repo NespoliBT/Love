@@ -25,7 +25,6 @@ function Point:draw()
         self.maxWidth,
         {0, 0, 0}
     )
-    print(text.y, love.graphics.getHeight())
     text:draw()
 end
 

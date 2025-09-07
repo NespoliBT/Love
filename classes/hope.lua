@@ -5,6 +5,7 @@ function Hope:new(x, y)
     self.x = x
     self.y = y
     self.width = 14
+    self.height = 14
 end
 
 function Hope:update(dt)
@@ -29,6 +30,6 @@ function Hope:draw()
 
     love.graphics.setColor(r, g, b)
 
-    love.graphics.rectangle("fill", self.x, self.y, self.width, self.width)
+    love.graphics.rectangle("fill", self.x, self.y, self.width, self.height)
     love.graphics.setColor(1, 1, 1)
 end

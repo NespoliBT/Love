@@ -1,15 +1,15 @@
 require "utilities/format"
 Upgrade = Object:extend()
 
-function Upgrade:new(x, y, description, cost, func)
+function Upgrade:new(x, y, description, cost, func, width, height)
     self.x = x
     self.y = y
     self.description = description
     self.startCost = cost
     self.cost = self.startCost
     self.func = func
-    self.width = 300
-    self.height = 100
+    self.width = width
+    self.height = height
 
     self.bought = 0
 end
@@ -20,7 +20,7 @@ function Upgrade:update(points, dt)
     end
 
     self.func(points,self.bought, dt)
-    self.cost = self.startCost * self.bought * 1.3
+    self.cost = (self.startCost * self.bought)^1.5
 end
 
 function Upgrade:draw()
