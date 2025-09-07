@@ -1,9 +1,13 @@
-require "utilities"
+require "utilities/format"
+require "utilities/text"
+require "data/fonts"
+
 Point = Object:extend()
 
-function Point:new(x, y)
+function Point:new(x, y, maxWidth)
     self.x = x
     self.y = y
+    self.maxWidth = maxWidth or love.graphics.getWidth()
 
     self.value = 0
 end
@@ -13,6 +17,15 @@ function Point:update(dt)
 end
 
 function Point:draw()
-    love.graphics.printf(formatValue(self.value), self.x, self.y, (love.graphics.getWidth() / 2) - 10 , "right", 0, 2)
+    local text = Text(
+        self.x, self.y,
+        "Points: " .. formatValue(self.value),
+        big_font,
+        "bottom",
+        self.maxWidth,
+        {0, 0, 0}
+    )
+    print(text.y, love.graphics.getHeight())
+    text:draw()
 end
 

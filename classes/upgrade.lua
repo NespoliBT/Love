@@ -1,4 +1,4 @@
-require "utilities"
+require "utilities/format"
 Upgrade = Object:extend()
 
 function Upgrade:new(x, y, description, cost, func)
@@ -8,8 +8,8 @@ function Upgrade:new(x, y, description, cost, func)
     self.startCost = cost
     self.cost = self.startCost
     self.func = func
-    self.width = 100
-    self.height = 60
+    self.width = 300
+    self.height = 100
 
     self.bought = 0
 end
@@ -18,16 +18,24 @@ function Upgrade:update(points, dt)
     if(self.bought == 0) then
         return
     end
-    self.func(points,self.bought, dt)
 
+    self.func(points,self.bought, dt)
     self.cost = self.startCost * self.bought * 1.3
 end
 
 function Upgrade:draw()
+    love.graphics.setColor(0.2, 0.2, 0.2)
     love.graphics.rectangle("fill", self.x, self.y, self.width, self.height)
-    love.graphics.setColor(0, 0, 0)
-    love.graphics.print(self.description, self.x + 5, self.y + 5)
-    love.graphics.print("Cost: " .. formatValue(self.cost), self.x + 5, self.y + 20)
-    love.graphics.print("Owned: " .. self.bought, self.x + 5, self.y + 35)
     love.graphics.setColor(1, 1, 1)
+    love.graphics.rectangle("line", self.x, self.y, self.width, self.height)
+
+    local text = Text(
+        self.x + 10, self.y + 5,
+        self.description .. "\nCost: " .. formatValue(math.floor(self.cost)) .. "\nOwned: " .. self.bought,
+        small_font,
+        nil,
+        self.width
+    )
+    text:draw()
+
 end

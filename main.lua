@@ -1,4 +1,9 @@
 
+function love.conf(t)
+    t.window.title = "Hopes and dreams crusher 3000"
+    t.window.icon = "white.png"
+end
+
 function love.load()
     Object = require "lib/classic"
     tick = require "lib/tick"
@@ -12,19 +17,32 @@ function love.load()
     require "classes/hope"
     require "classes/terrain"
 
+
+    local upgradeMap = {
+        width = 300,
+        height = 100,
+        padding = 10
+    }
     for i, upgradeInfo in ipairs(upgradesInfo) do
-        upgrade = Upgrade(((i- 1)* 110) + 50, 50, upgradeInfo.description, upgradeInfo.cost, upgradeInfo.func)
+        upgrade = Upgrade(
+            50,
+            50 + (i - 1) * (upgradeMap.height + upgradeMap.padding),
+            upgradeInfo.description,
+            upgradeInfo.cost,
+            upgradeInfo.func
+        )
+        
         table.insert(upgrades, upgrade)
     end
 
-    points = Point(0, 20)
+    points = Point(20, -10)
     hole = Hole(600, 400, 200, 200)
     terrain = Terrain(0, love.graphics.getHeight() - 200, love.graphics.getWidth(), 200)
 end
 
 function love.mousepressed(x, y, button, istouch, presses)
     if button == 1 and y < hole.y and x > hole.x + 10 and x < hole.x + hole.width then
-        local hope = Hope(x, y)
+        local hope = Hope(x - 7, y- 7)
         table.insert(hopes, hope)
     end
 
@@ -63,7 +81,6 @@ function love.update(dt)
 end
 
 function love.draw()
-    points:draw()
     terrain:draw()
     hole:draw()
     for i, upgrade in ipairs(upgrades) do
@@ -72,4 +89,5 @@ function love.draw()
     for i, hope in ipairs(hopes) do
         hope:draw()
     end
+    points:draw()
 end
