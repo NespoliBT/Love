@@ -1,4 +1,4 @@
-require "upgradeFunctions"
+require "data/upgradeFunctions"
 
 upgradesInfo = {
     {description = "Auto Clicker", cost = 10, func = autoClickerUpgrade},

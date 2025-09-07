@@ -1,15 +1,16 @@
 
 function love.load()
-    Object = require "classic"
-    tick = require "tick"
+    Object = require "lib/classic"
+    tick = require "lib/tick"
+
+    require "data/globals"
+    require "data/upgradesInfo"
     
-    require "globals"
-    require "points"
-    require "upgrade"
-    require "upgradesInfo"
-    require "hole"
-    require "hope"
-    require "terrain"
+    require "classes/upgrade"
+    require "classes/points"
+    require "classes/hole"
+    require "classes/hope"
+    require "classes/terrain"
 
     for i, upgradeInfo in ipairs(upgradesInfo) do
         upgrade = Upgrade(((i- 1)* 110) + 50, 50, upgradeInfo.description, upgradeInfo.cost, upgradeInfo.func)
